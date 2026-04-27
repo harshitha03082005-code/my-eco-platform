@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - EcoPlatform</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-container {
+      max-width: 450px;
+      margin: 60px auto;
+    }
+    .login-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .login-icon {
+      font-size: 64px;
+      margin-bottom: 15px;
+    }
+    .login-title {
+      color: #74c69d;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .login-subtitle {
+      color: #b7e4c7;
+      font-size: 14px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-label {
+      display: block;
+      color: #74c69d;
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 2px solid #52b788;
+      background: #0f2027;
+      color: white;
+      font-size: 15px;
+      transition: all 0.3s;
+      box-sizing: border-box;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #74c69d;
+      box-shadow: 0 0 10px rgba(82, 183, 136, 0.2);
+    }
+    .form-input.error {
+      border-color: #e63946;
+    }
+    .form-helper {
+      font-size: 12px;
+      color: #b7e4c7;
+      margin-top: 4px;
+    }
+    .form-helper.error {
+      color: #e63946;
+    }
+    .submit-button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #52b788, #74c69d);
+      color: #0f2027;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 20px;
+    }
+    .submit-button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(82, 183, 136, 0.3);
+    }
+    .submit-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .toggle-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .toggle-link a {
+      color: #52b788;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+    .toggle-link a:hover {
+      color: #74c69d;
+    }
+    .message-box {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      min-height: 20px;
+      font-weight: bold;
+      display: none;
+    }
+    .message-box.success {
+      background: rgba(116, 198, 157, 0.1);
+      border: 1px solid #74c69d;
+      color: #74c69d;
+      display: block;
+    }
+    .message-box.error {
+      background: rgba(230, 57, 70, 0.1);
+      border: 1px solid #e63946;
+      color: #e63946;
+      display: block;
+    }
+    .loading {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid #74c69d;
+      border-top: 2px solid transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .home-link {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .home-link a {
+      color: #52b788;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .home-link a:hover {
+      color: #74c69d;
+    }
+    .password-strength {
+      margin-top: 8px;
+      height: 4px;
+      background: #1b4332;
+      border-radius: 2px;
+      overflow: hidden;
+      display: none;
+    }
+    .password-strength-fill {
+      height: 100%;
+      width: 0%;
+      transition: all 0.3s;
+    }
+    .password-strength.weak .password-strength-fill { width: 33%; background: #e63946; }
+    .password-strength.medium .password-strength-fill { width: 66%; background: #f4a261; }
+    .password-strength.strong .password-strength-fill { width: 100%; background: #74c69d; }
+  </style>
+</head>
+<body>
+  <nav>
+    <span>🌿 EcoPlatform</span>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="modules.html">Modules</a>
+    </div>
+  </nav>
+
+  <div class="login-container">
+    <div class="login-header">
+      <div class="login-icon" id="authIcon">🔐</div>
+      <div class="login-title" id="formTitle">Login</div>
+      <div class="login-subtitle">Continue your environmental journey</div>
+    </div>
+
+    <div class="card">
+      <form id="authForm">
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input 
+            type="email" 
+            id="email" 
+            class="form-input"
+            placeholder="you@example.com"
+            required
+          >
+          <div class="form-helper" id="email-helper"></div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            class="form-input"
+            placeholder="Enter your password"
+            required
+          >
+          <div id="passwordStrength" class="password-strength">
+            <div class="password-strength-fill"></div>
+          </div>
+          <div class="form-helper" id="password-helper"></div>
+        </div>
+
+        <!-- Username (Register Only) -->
+        <div id="registerFields" style="display:none">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input 
+              type="text" 
+              id="username" 
+              class="form-input"
+              placeholder="Choose a username (min 3 chars)"
+            >
+            <div class="form-helper" id="username-helper"></div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input 
+              type="password" 
+              id="confirmPassword" 
+              class="form-input"
+              placeholder="Confirm your password"
+            >
+            <div class="form-helper" id="confirmPassword-helper"></div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-button" id="submitBtn">Login</button>
+
+        <!-- Message -->
+        <div class="message-box" id="message"></div>
+
+        <!-- Toggle Link -->
+        <div class="toggle-link">
+          <span id="toggleText">Don't have an account? </span>
+          <a href="#" onclick="toggleMode(event)" id="toggleLink">Register here</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="home-link">
+      <a href="index.html">← Back to Home</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Validate individual fields
+    function validateField(fieldName) {
+      const field = document.getElementById(fieldName);
+      if (!field) return true;
+      
+      const helper = document.getElementById(fieldName + '-helper');
+      const isRegister = !isLoginMode;
+      
+      if (helper) {
+        helper.textContent = '';
+        helper.classList.remove('error');
+      }
+      field.classList.remove('error');
+
+      if (fieldName === 'email') {
+        const email = field.value.trim();
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email && !re.test(email)) {
+          if (helper) {
+            helper.textContent = '❌ Invalid email format';
+            helper.classList.add('error');
+          }
+          field.classList.add('error');
+          return false;
+        } else if (email) {
+          if (helper) {
+            helper.textContent = '✅ Valid email';
+          }
+          return true;
+        }
+      }
+
+      else if (fieldName === 'username' && isRegister) {
+        const username = field.value.trim();
+        if (username && username.length < 3) {
+          if (helper) {
+            helper.textContent = '❌ Minimum 3 characters';
+            helper.classList.add('error');
+          }
+          field.classList.add('error');
+          return false;
+        } else if (username.length >= 3) {
+          if (helper) {
+            helper.textContent = '✅ Good username';
+          }
+          return true;
+        }
+      }
+
+      else if (fieldName === 'password') {
+        const password = field.value;
+        const strengthDiv = document.getElementById('passwordStrength');
+        
+        if (password.length === 0) {
+          if (strengthDiv) strengthDiv.style.display = 'none';
+          return false;
+        }
+
+        if (strengthDiv) {
+          strengthDiv.style.display = 'block';
+          strengthDiv.classList.remove('weak', 'medium', 'strong');
+
+          if (password.length < 6) {
+            strengthDiv.classList.add('weak');
+            if (helper) {
+              helper.textContent = '❌ Minimum 6 characters';
+              helper.classList.add('error');
+            }
+            field.classList.add('error');
+            return false;
+          } else if (password.length < 10) {
+            strengthDiv.classList.add('medium');
+            if (helper) {
+              helper.textContent = '⚠️ Medium strength';
+            }
+            return true;
+          } else {
+            strengthDiv.classList.add('strong');
+            if (helper) {
+              helper.textContent = '✅ Strong password';
+            }
+            return true;
+          }
+        }
+      }
+
+      else if (fieldName === 'confirmPassword' && isRegister) {
+        const password = document.getElementById('password').value;
+        const confirm = field.value;
+        if (confirm && password !== confirm) {
+          if (helper) {
+            helper.textContent = '❌ Passwords do not match';
+            helper.classList.add('error');
+          }
+          field.classList.add('error');
+          return false;
+        } else if (confirm === password && confirm.length > 0) {
+          if (helper) {
+            helper.textContent = '✅ Passwords match';
+          }
+          return true;
+        }
+      }
+
+      return true;
+    }
+
+    // Update submit button state
+    function updateSubmitButton() {
+      const btn = document.getElementById('submitBtn');
+      const emailEl = document.getElementById('email');
+      const passwordEl = document.getElementById('password');
+      
+      if (!btn || !emailEl || !passwordEl) return;
+
+      const email = emailEl.value.trim();
+      const password = passwordEl.value;
+
+      if (isLoginMode) {
+        btn.disabled = !email || password.length < 6;
+        btn.textContent = btn.disabled ? 'Login' : 'Login →';
+      } else {
+        const usernameEl = document.getElementById('username');
+        const confirmPasswordEl = document.getElementById('confirmPassword');
+        
+        if (!usernameEl || !confirmPasswordEl) return;
+        
+        const username = usernameEl.value.trim();
+        const confirmPassword = confirmPasswordEl.value;
+        btn.disabled = !email || password.length < 6 || !username || username.length < 3 || password !== confirmPassword;
+        btn.textContent = btn.disabled ? 'Register' : 'Register →';
+      }
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add event listeners for real-time validation
+      ['email', 'password', 'username', 'confirmPassword'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', () => {
+            validateField(id);
+            updateSubmitButton();
+          });
+          el.addEventListener('blur', () => validateField(id));
+        }
+      });
+
+      // Update button state initially
+      updateSubmitButton();
+    });
+
+    // Handle form submit
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('authForm');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          console.log('Form submitted');
+          if (typeof submitForm === 'function') {
+            submitForm();
+          } else {
+            console.error('submitForm is not a function');
+            const msg = document.getElementById('message');
+            if (msg) {
+              msg.className = 'message-box error';
+              msg.textContent = '❌ Error: submitForm function not found';
+            }
+          }
+        });
+      }
+    });
+
+    // Wrap toggleMode to add icon updates
+    const originalToggleMode = window.toggleMode;
+    if (originalToggleMode) {
+      window.toggleMode = function(event) {
+        if (event) event.preventDefault();
+        originalToggleMode();
+        updateSubmitButton();
+        
+        const icon = document.getElementById('authIcon');
+        if (isLoginMode) {
+          icon.textContent = '🔐';
+        } else {
+          icon.textContent = '📝';
+        }
+      };
+    }
+  </script>
+</body>
+</html>

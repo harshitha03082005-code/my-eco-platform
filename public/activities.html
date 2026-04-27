@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activities - EcoPlatform</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .activities-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .activity-card {
+      background: #1b4332;
+      border: 2px solid #52b788;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .activity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(82, 183, 136, 0.2);
+    }
+    
+    .activity-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .activity-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #74c69d;
+    }
+    
+    .activity-xp {
+      background: #52b788;
+      color: #0f2027;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+    
+    .activity-description {
+      color: #b7e4c7;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+    
+    .activity-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+    
+    .activity-detail {
+      color: #a3b899;
+    }
+    
+    .activity-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      background: rgba(82, 183, 136, 0.2);
+      border: 1px solid #52b788;
+      border-radius: 20px;
+      color: #52b788;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+    
+    .submit-btn {
+      background: #52b788;
+      color: #0f2027;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      float: right;
+    }
+    
+    .submit-btn:hover {
+      background: #74c69d;
+      transform: translateY(-2px);
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      overflow: auto;
+    }
+    
+    .modal-content {
+      background: #0f2027;
+      margin: 5% auto;
+      padding: 30px;
+      border: 2px solid #52b788;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      color: #b7e4c7;
+    }
+    
+    .close {
+      color: #74c69d;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    
+    .close:hover {
+      color: #52b788;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #74c69d;
+      font-weight: bold;
+    }
+    
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 12px;
+      background: #1b4332;
+      border: 2px solid #52b788;
+      border-radius: 6px;
+      color: #b7e4c7;
+      font-family: Arial, sans-serif;
+      box-sizing: border-box;
+    }
+    
+    .form-textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: #74c69d;
+    }
+    
+    .file-upload {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      width: 100%;
+    }
+    
+    .file-upload input[type="file"] {
+      display: none;
+    }
+    
+    .upload-btn {
+      background: #0f2027;
+      border: 2px dashed #52b788;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      color: #74c69d;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .upload-btn:hover {
+      background: #1b4332;
+      border-color: #74c69d;
+    }
+    
+    .file-preview {
+      margin-top: 15px;
+    }
+    
+    .preview-img {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    
+    .location-btn {
+      background: #52b788;
+      color: #0f2027;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+    
+    .location-btn:hover {
+      background: #74c69d;
+    }
+    
+    .location-display {
+      background: #1b4332;
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 10px;
+      color: #a3b899;
+    }
+    
+    .message-box {
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+    
+    .message-success {
+      background: rgba(82, 183, 136, 0.2);
+      border: 1px solid #52b788;
+      color: #52b788;
+    }
+    
+    .message-error {
+      background: rgba(230, 57, 70, 0.2);
+      border: 1px solid #e63946;
+      color: #e63946;
+    }
+    
+    .submit-activities-btn {
+      background: #52b788;
+      color: #0f2027;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+      margin-top: 20px;
+    }
+    
+    .submit-activities-btn:hover {
+      background: #74c69d;
+    }
+    
+    .submit-activities-btn:disabled {
+      background: #555;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+    
+    .activity-progress {
+      background: #1b4332;
+      border-left: 4px solid #52b788;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+    
+    .progress-title {
+      color: #74c69d;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    
+    .progress-stat {
+      color: #b7e4c7;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+    
+    .clear-btn {
+      background: #555;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-left: 10px;
+    }
+    
+    .clear-btn:hover {
+      background: #777;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span>🌿 EcoPlatform</span>
+    <div>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="modules.html">Modules</a>
+      <a href="leaderboard.html">Leaderboard</a>
+    </div>
+  </nav>
+
+  <div class="activities-container">
+    <h1>🎬 Real-World Activities</h1>
+    <p style="color: #a3b899; margin-bottom: 30px;">Complete tasks, upload photo proof, and earn Eco Points & Badges!</p>
+
+    <div id="progressMessage"></div>
+
+    <!-- Activity Cards -->
+    <div id="activitiesGrid"></div>
+  </div>
+
+  <!-- Activity Submission Modal -->
+  <div id="submissionModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="activityTitle" style="color: #74c69d; margin-bottom: 20px;">Activity Title</h2>
+      
+      <div id="submissionMessage"></div>
+
+      <form id="activityForm">
+        <!-- Photo Upload -->
+        <div class="form-group">
+          <label class="form-label">📸 Upload Photos (1-5 images)</label>
+          <div class="file-upload">
+            <div class="upload-btn" onclick="document.getElementById('photoInput').click()">
+              Click to upload or drag files here
+            </div>
+            <input type="file" id="photoInput" multiple accept="image/*,video/*">
+          </div>
+          <div class="file-preview" id="filePreview"></div>
+          <small style="color: #a3b899;">Max 5 files, 10MB each. Support: JPG, PNG, MP4</small>
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+          <label class="form-label">📍 Location (Optional)</label>
+          <button type="button" class="location-btn" onclick="getLocation()">📍 Use Device Location</button>
+          <div class="location-display" id="locationDisplay" style="display: none;">
+            Lat: <span id="latitude">-</span>, Lon: <span id="longitude">-</span>
+          </div>
+          <input type="hidden" id="latitude" value="">
+          <input type="hidden" id="longitude" value="">
+        </div>
+
+        <!-- Notes -->
+        <div class="form-group">
+          <label class="form-label">💬 Notes (e.g., "Fixed tap washer in kitchen")</label>
+          <textarea id="notes" class="form-textarea" placeholder="Describe what you did and how it helps the environment..."></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-activities-btn">✅ Submit for Verification</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const ACTIVITIES = [
+      {
+        id: 'waste-audit',
+        title: '♻️ Home Waste Audit',
+        description: 'Audit your home waste for one day. Segregate into biodegradable, recyclable, and non-recyclable. Take photos of the sorted waste.',
+        xp: 50,
+        badge: '♻️ Budding Segregator',
+        duration: '1-2 hours',
+        instructions: [
+          'Collect all household waste for 1 day',
+          'Segregate into 3 categories',
+          'Take photos of each category',
+          'Document findings in notes'
+        ]
+      },
+      {
+        id: 'leak-detective',
+        title: '💧 Leak Detective',
+        description: 'Find and fix water leaks in your home. Check taps, pipes, and toilets. Take before/after photos.',
+        xp: 75,
+        badge: '💧 Water Warrior',
+        duration: '30-45 minutes',
+        instructions: [
+          'Inspect all taps and pipes',
+          'Identify leaks with drops/drips',
+          'Fix leaks or report to adults',
+          'Take before/after photos'
+        ]
+      },
+      {
+        id: 'plant-pledge',
+        title: '🌳 Plant & Pledge',
+        description: 'Plant trees or saplings in your area. Take photos of planting and commit to 1-year care.',
+        xp: 100,
+        badge: '🌳 Green Guardian',
+        duration: '1-2 hours',
+        instructions: [
+          'Choose native tree species',
+          'Plant in suitable location',
+          'Water adequately',
+          'Take photos and commit to care'
+        ]
+      },
+      {
+        id: 'energy-saver',
+        title: '⚡ Energy Saver Challenge',
+        description: 'Replace bulbs with LEDs or optimize AC settings. Document energy-saving measures taken.',
+        xp: 70,
+        badge: '⚡ Energy Saver',
+        duration: '1-2 hours',
+        instructions: [
+          'Replace old bulbs with LEDs',
+          'Fix thermostat settings',
+          'Seal air leaks',
+          'Document and take photos'
+        ]
+      },
+      {
+        id: 'carbon-reduction',
+        title: '🚴 Carbon Reduction',
+        description: 'Cycle, carpool, or use public transport for one day. Track distance and calculate CO2 saved.',
+        xp: 60,
+        badge: '🚴 Carbon Cutter',
+        duration: '1 day',
+        instructions: [
+          'Use eco-friendly transport',
+          'Document mode and distance',
+          'Calculate CO2 saved',
+          'Share your journey'
+        ]
+      },
+      {
+        id: 'community-cleanup',
+        title: '👥 Community Cleanup',
+        description: 'Organize or participate in community cleanup. Collect waste and segregate for recycling.',
+        xp: 85,
+        badge: '👥 Community Hero',
+        duration: '2-3 hours',
+        instructions: [
+          'Gather volunteers',
+          'Choose cleanup location',
+          'Collect and segregate waste',
+          'Take before/after photos'
+        ]
+      },
+      {
+        id: 'eco-education',
+        title: '📚 Eco Education',
+        description: 'Create educational content (poster, video, infographic) about environmental topics.',
+        xp: 65,
+        badge: '📚 Eco Educator',
+        duration: '2-4 hours',
+        instructions: [
+          'Choose environmental topic',
+          'Create educational material',
+          'Share with community',
+          'Document the effort'
+        ]
+      }
+    ];
+
+    let currentActivityId = null;
+    let selectedFiles = [];
+    let latitude = null;
+    let longitude = null;
+
+    // Initialize activities display
+    function initActivities() {
+      const grid = document.getElementById('activitiesGrid');
+      grid.innerHTML = ACTIVITIES.map(activity => `
+        <div class="activity-card" onclick="openActivity('${activity.id}')">
+          <div class="activity-header">
+            <div class="activity-title">${activity.title}</div>
+            <div class="activity-xp">+${activity.xp} XP</div>
+          </div>
+          <div class="activity-description">${activity.description}</div>
+          <div class="activity-details">
+            <div class="activity-detail">⏱️ ${activity.duration}</div>
+            <div class="activity-detail">🏆 ${activity.badge}</div>
+          </div>
+          <div class="activity-badge">Click to submit</div>
+          <button class="submit-btn" onclick="openActivity('${activity.id}', event)">Submit Activity →</button>
+        </div>
+      `).join('');
+      
+      loadProgressMessage();
+    }
+
+    function openActivity(activityId, event) {
+      if (event) event.stopPropagation();
+      const activity = ACTIVITIES.find(a => a.id === activityId);
+      if (!activity) return;
+
+      currentActivityId = activityId;
+      document.getElementById('activityTitle').textContent = activity.title;
+      document.getElementById('activityForm').reset();
+      selectedFiles = [];
+      latitude = null;
+      longitude = null;
+      document.getElementById('filePreview').innerHTML = '';
+      document.getElementById('locationDisplay').style.display = 'none';
+      document.getElementById('submissionMessage').innerHTML = '';
+      
+      document.getElementById('submissionModal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('submissionModal').style.display = 'none';
+      currentActivityId = null;
+    }
+
+    // File upload handling
+    document.getElementById('photoInput').addEventListener('change', function(e) {
+      selectedFiles = Array.from(e.target.files).slice(0, 5);
+      updateFilePreview();
+    });
+
+    function updateFilePreview() {
+      const preview = document.getElementById('filePreview');
+      preview.innerHTML = selectedFiles.map((file, index) => `
+        <div style="margin-bottom: 10px; position: relative;">
+          ${file.type.startsWith('image/') ? `<img src="${URL.createObjectURL(file)}" class="preview-img">` : `<video controls style="max-width: 100%; border-radius: 8px;"><source src="${URL.createObjectURL(file)}"></video>`}
+          <button type="button" class="clear-btn" onclick="removeFile(${index})">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function removeFile(index) {
+      selectedFiles.splice(index, 1);
+      updateFilePreview();
+    }
+
+    // Location handling
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(position => {
+          latitude = position.coords.latitude;
+          longitude = position.coords.longitude;
+          document.getElementById('latitude').textContent = latitude.toFixed(4);
+          document.getElementById('longitude').textContent = longitude.toFixed(4);
+          document.getElementById('locationDisplay').style.display = 'block';
+          
+          const msg = document.getElementById('submissionMessage');
+          msg.innerHTML = '<div class="message-box message-success">📍 Location captured successfully!</div>';
+        }, error => {
+          const msg = document.getElementById('submissionMessage');
+          msg.innerHTML = '<div class="message-box message-error">❌ Could not access location. Please enable location services.</div>';
+        });
+      } else {
+        const msg = document.getElementById('submissionMessage');
+        msg.innerHTML = '<div class="message-box message-error">❌ Geolocation not supported by browser.</div>';
+      }
+    }
+
+    // Form submission
+    document.getElementById('activityForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const notes = document.getElementById('notes').value.trim();
+      const userId = localStorage.getItem('userId');
+      const token = localStorage.getItem('token');
+
+      if (!userId || !token) {
+        alert('Please login first');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      if (selectedFiles.length === 0) {
+        const msg = document.getElementById('submissionMessage');
+        msg.innerHTML = '<div class="message-box message-error">❌ Please upload at least one photo</div>';
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('userId', userId);
+      formData.append('activityId', currentActivityId);
+      formData.append('notes', notes);
+      formData.append('latitude', latitude || '');
+      formData.append('longitude', longitude || '');
+      
+      selectedFiles.forEach(file => {
+        formData.append('files', file);
+      });
+
+      try {
+        const btn = document.querySelector('.submit-activities-btn');
+        btn.disabled = true;
+        btn.textContent = '⏳ Submitting...';
+
+        const response = await fetch('/api/activities/submit', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${token}`
+          },
+          body: formData
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          const msg = document.getElementById('submissionMessage');
+          msg.innerHTML = '<div class="message-box message-success">✅ Activity submitted! Waiting for teacher approval.</div>';
+          
+          setTimeout(() => {
+            closeModal();
+            loadProgressMessage();
+          }, 2000);
+        } else {
+          const msg = document.getElementById('submissionMessage');
+          msg.innerHTML = `<div class="message-box message-error">❌ ${data.error || 'Submission failed'}</div>`;
+          btn.disabled = false;
+          btn.textContent = '✅ Submit for Verification';
+        }
+      } catch (err) {
+        console.error('Submit error:', err);
+        const msg = document.getElementById('submissionMessage');
+        msg.innerHTML = '<div class="message-box message-error">❌ Network error. Try again.</div>';
+        const btn = document.querySelector('.submit-activities-btn');
+        btn.disabled = false;
+        btn.textContent = '✅ Submit for Verification';
+      }
+    });
+
+    function loadProgressMessage() {
+      const userId = localStorage.getItem('userId');
+      if (!userId) {
+        document.getElementById('progressMessage').innerHTML = '<p style="color: #e63946;">Please <a href="login.html" style="color: #52b788;">login</a> to submit activities.</p>';
+        return;
+      }
+
+      const msg = document.getElementById('progressMessage');
+      msg.innerHTML = `
+        <div class="activity-progress">
+          <div class="progress-title">📊 Your Progress</div>
+          <div class="progress-stat">✅ Activities Submitted: <span id="submitted">-</span></div>
+          <div class="progress-stat">⏳ Pending Approval: <span id="pending">-</span></div>
+          <div class="progress-stat">🎉 Approved: <span id="approved">-</span></div>
+        </div>
+      `;
+
+      fetch(`/api/activities/user/${userId}`)
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.submissions) {
+            const submissions = data.submissions || [];
+            document.getElementById('submitted').textContent = submissions.length;
+            document.getElementById('pending').textContent = submissions.filter(s => s.status === 'pending').length;
+            document.getElementById('approved').textContent = submissions.filter(s => s.status === 'approved').length;
+          }
+        })
+        .catch(err => console.log('Could not load progress'));
+    }
+
+    // Check if logged in
+    window.addEventListener('load', function() {
+      if (!localStorage.getItem('userId')) {
+        document.querySelector('nav').innerHTML += `
+          <div style="position: absolute; top: 10px; right: 100px; background: #e63946; padding: 10px 20px; border-radius: 6px;">
+            <a href="login.html" style="color: white; font-weight: bold;">Login to Submit</a>
+          </div>
+        `;
+      }
+      initActivities();
+    });
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('submissionModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f2027;
+  color: #e0f7e9;
+  min-height: 100vh;
+}
+
+nav {
+  background: #1b4332;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: #52b788;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.card {
+  background: #1b4332;
+  border-radius: 12px;
+  padding: 30px;
+  margin: 20px 0;
+  border: 1px solid #52b788;
+}
+
+button {
+  background: #52b788;
+  color: #0f2027;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+button:hover { background: #74c69d; }
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #52b788;
+  background: #0f2027;
+  color: white;
+  font-size: 15px;
+}
+
+.xp-bar {
+  background: #0f2027;
+  border-radius: 20px;
+  height: 20px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.xp-fill {
+  background: linear-gradient(90deg, #52b788, #b7e4c7);
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+.badge {
+  display: inline-block;
+  background: #d4a017;
+  color: #0f2027;
+  border-radius: 20px;
+  padding: 5px 15px;
+  margin: 5px;
+  font-size: 13px;
+}
+
+.leaderboard-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid #2d6a4f;
+}
+
+.leaderboard-row:first-child { color: gold; }
+.leaderboard-row:nth-child(2) { color: silver; }
+.leaderboard-row:nth-child(3) { color: #cd7f32; }
+
+h1, h2 { color: #74c69d; margin-bottom: 15px; }
+.option-btn {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  background: #f0f4f0;
+  border: 1px solid #c0e0c0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: #d4e8d4;
+  transform: translateX(5px);
+}
+
+.option-btn:disabled {
+  cursor: not-allowed;
+}

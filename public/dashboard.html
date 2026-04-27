@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - EcoPlatform</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dashboard-header {
+      background: linear-gradient(135deg, #1b4332, #2d6a4f);
+      border: 2px solid #52b788;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+    .user-info {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .level-circle {
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, #74c69d, #52b788);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+    .level-number {
+      font-size: 42px;
+      font-weight: bold;
+      color: #0f2027;
+    }
+    .level-text {
+      color: #0f2027;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .modules-progress {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .module-progress-card {
+      background: #0f2027;
+      border: 1px solid #52b788;
+      border-radius: 10px;
+      padding: 15px;
+    }
+    .module-progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .module-progress-name {
+      font-weight: bold;
+      color: #74c69d;
+    }
+    .progress-percentage {
+      color: #b7e4c7;
+      font-size: 12px;
+    }
+    .progress-bar-small {
+      height: 6px;
+      background: #1b4332;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 5px 0;
+    }
+    .progress-fill-small {
+      height: 100%;
+      background: linear-gradient(90deg, #52b788, #74c69d);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .stat-box {
+      background: linear-gradient(135deg, #1b4332, #2d6a4f);
+      border: 1px solid #52b788;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+    }
+    .stat-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .stat-value {
+      font-size: 24px;
+      font-weight: bold;
+      color: #74c69d;
+    }
+    .stat-label {
+      color: #b7e4c7;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .action-button {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px;
+      background: #52b788;
+      color: #0f2027;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .action-button:hover {
+      background: #74c69d;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span>🌿 EcoPlatform</span>
+    <div>
+      <a href="modules.html">📚 Modules</a>
+      <a href="leaderboard.html">🏆 Leaderboard</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </nav>
+  
+  <div class="container">
+    <div class="dashboard-header">
+      <div class="user-info">
+        <div>
+          <h1>👋 Welcome, <span id="userName">Player</span>!</h1>
+          <p style="color: #b7e4c7; margin-top: 10px;">Keep learning and growing with EcoPlatform</p>
+        </div>
+        <div class="level-circle">
+          <div class="level-number" id="userLevel">1</div>
+          <div class="level-text">LEVEL</div>
+        </div>
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span>Experience Points</span>
+          <span id="userXP">0</span> / <span id="xpForNextLevel">100</span>
+        </div>
+        <div class="xp-bar">
+          <div class="xp-fill" id="xpBar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📚 Module Progress</h2>
+      <div class="modules-progress" id="moduleProgressContainer">
+        <!-- Module progress cards will be dynamically loaded here -->
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📊 Your Statistics</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-value" id="quizCount">0</div>
+          <div class="stat-label">Quizzes Completed</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-value" id="streak">0</div>
+          <div class="stat-label">Day Streak</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" id="totalScore">0</div>
+          <div class="stat-label">Total Points</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-value" id="badgeCount">0</div>
+          <div class="stat-label">Badges Earned</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🏅 Recent Achievements</h2>
+      <div id="badgeContainer" style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <p style="width: 100%; color: #b7e4c7;">Complete quizzes to earn badges!</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🚀 Quick Navigation</h2>
+      <div class="action-buttons">
+        <button class="action-button" onclick="window.location.href='modules.html'">📚 Choose a Module</button>
+        <button class="action-button" onclick="window.location.href='activities.html'">🎬 Real-World Activities</button>
+        <button class="action-button" onclick="window.location.href='leaderboard.html'">🏆 View Leaderboard</button>
+        <button class="action-button" id="adminBtn" style="display:none; background: #e76f51;" onclick="window.location.href='admin-verify.html'">👨‍🏫 Teacher Panel</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="modules.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Check if user is logged in
+    function checkAuth() {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        // Redirect to login if not logged in
+        window.location.href = 'login.html';
+        return;
+      }
+    }
+
+    // Load user data
+    function loadUserData() {
+      const username = localStorage.getItem('username') || 'Player';
+      const userLevel = localStorage.getItem('userLevel') || 1;
+      const userXP = localStorage.getItem('userXP') || 0;
+      const userRole = localStorage.getItem('userRole') || 'student';
+      
+      document.getElementById('userName').textContent = username;
+      document.getElementById('userLevel').textContent = userLevel;
+      document.getElementById('userXP').textContent = userXP;
+      
+      // Show admin button if teacher/admin
+      if (userRole === 'teacher' || userRole === 'admin') {
+        document.getElementById('adminBtn').style.display = 'block';
+      }
+      
+      // Calculate XP for next level (simple: 100 per level)
+      const xpForNextLevel = parseInt(userLevel) * 100;
+      document.getElementById('xpForNextLevel').textContent = xpForNextLevel;
+      
+      // Update progress bar
+      const percentage = (parseInt(userXP) / xpForNextLevel) * 100;
+      document.getElementById('xpBar').style.width = Math.min(percentage, 100) + '%';
+    }
+
+    // Load module progress on dashboard
+    function loadModuleProgress() {
+      const container = document.getElementById('moduleProgressContainer');
+      if (!QUIZ_MODULES) return;
+      
+      QUIZ_MODULES.forEach((module, index) => {
+        const completed = localStorage.getItem(`module_${index}_completed`) || '0';
+        const percentage = (parseInt(completed) / module.questions.length) * 100;
+        
+        const card = document.createElement('div');
+        card.className = 'module-progress-card';
+        card.innerHTML = `
+          <div class="module-progress-header">
+            <div class="module-progress-name">${module.icon} ${module.name}</div>
+            <div class="progress-percentage">${Math.round(percentage)}%</div>
+          </div>
+          <div class="progress-bar-small">
+            <div class="progress-fill-small" style="width: ${percentage}%"></div>
+          </div>
+          <div style="font-size: 12px; color: #b7e4c7; margin-top: 5px;">
+            ${completed}/${module.questions.length} questions
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+    
+    // Initialize dashboard
+    checkAuth();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        loadUserData();
+        loadModuleProgress();
+      });
+    } else {
+      loadUserData();
+      loadModuleProgress();
+    }
+  </script>
+</body>
+</html>

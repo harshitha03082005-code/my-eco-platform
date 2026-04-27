@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Modules - EcoPlatform</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .module-card {
+      background: linear-gradient(135deg, #1b4332, #2d6a4f);
+      border: 2px solid #52b788;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .module-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(82, 183, 136, 0.3);
+      border-color: #74c69d;
+    }
+    .module-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+    .module-name {
+      font-size: 22px;
+      font-weight: bold;
+      color: #74c69d;
+      margin-bottom: 10px;
+    }
+    .module-desc {
+      color: #b7e4c7;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+    .difficulty-selector {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .difficulty-btn {
+      padding: 8px 12px;
+      border: 1px solid #52b788;
+      background: transparent;
+      color: #b7e4c7;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+    .difficulty-btn:hover {
+      background: #52b788;
+      color: #0f2027;
+    }
+    .progress-text {
+      font-size: 12px;
+      color: #52b788;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span>🌿 EcoPlatform</span>
+    <div>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="leaderboard.html">Leaderboard</a>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="card">
+      <h1>📚 Quiz Modules</h1>
+      <p>Select a module and difficulty level to start your quiz!</p>
+      <div class="modules-grid" id="modulesGrid">
+        <!-- Modules will be loaded here -->
+      </div>
+    </div>
+  </div>
+  
+  <script src="modules.js"></script>
+  <script>
+    function loadModules() {
+      const grid = document.getElementById('modulesGrid');
+      QUIZ_MODULES.forEach((module, index) => {
+        const card = document.createElement('div');
+        card.className = 'module-card';
+        
+        const difficulties = ['Easy', 'Medium', 'Hard'];
+        const difficultyBtns = difficulties.map(diff => 
+          `<button class="difficulty-btn" onclick="startQuiz(${index}, '${diff}')">${diff}</button>`
+        ).join('');
+        
+        card.innerHTML = `
+          <div class="module-icon">${module.icon}</div>
+          <div class="module-name">${module.name}</div>
+          <div class="module-desc">${module.description}</div>
+          <div class="module-desc">${module.questions.length} Questions</div>
+          <div class="difficulty-selector">${difficultyBtns}</div>
+          <div class="progress-text" id="progress-${index}">Not started</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function startQuiz(moduleIndex, difficulty) {
+      localStorage.setItem('selectedModule', moduleIndex);
+      localStorage.setItem('selectedDifficulty', difficulty);
+      window.location.href = 'quiz.html';
+    }
+
+    loadModules();
+  </script>
+</body>
+</html>
